@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef's Kitchen Compiler Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fallback to classic script loading for file:// protocol compatibility -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@9.4.3/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            mermaid.initialize({ startOnLoad: false, theme: 'default' });
+            window.mermaid = mermaid;
+        });
+    </script>
+</head>
+<body>
+    <div class="app-container" style="position: relative;">
+        <!-- University Logo pinned to the top right corner -->
+        <img src="logo.png" alt="Amrita Vishwa Vidyapeetham Logo" style="position: absolute; top: 20px; right: 20px; height: 70px; z-index: 1000;">
+        
+        <header>
+            <h1>👨‍🍳 Chef's Kitchen Programming Language Compiler</h1>
+            <p>Write your recipe on the left, and watch the 6-phase kitchen prep pipeline process it into register-assembly on the right!</p>
+        </header>
+        
+        <main class="main-content">
+            <!-- Left Panel: Code Editor -->
+            <section class="editor-section">
+                <div class="section-header">
+                    <h2>📝 Your Recipe (Source Code)</h2>
+                    <div class="actions">
+                        <button id="btn-compile" class="primary-btn">🍳 Cook Now (Compile)</button>
+                        <button id="btn-debug" class="secondary-btn">🔍 Taste Test (Debug)</button>
+                    </div>
+                </div>
+                <div id="error-console" class="hidden">
+                    <h3>Gordon Ramsay Screams:</h3>
+                    <p id="error-message"></p>
+                </div>
+                <!-- Code Editor Wrappper for highlighting -->
+                <div class="editor-wrapper">
+                    <div id="code-bg" class="code-layer" aria-hidden="true"></div>
+                    <textarea id="code-editor" class="code-layer" spellcheck="false" oninput="updateHighlightBackground()" onscroll="document.getElementById('code-bg').scrollTop = this.scrollTop; document.getElementById('code-bg').scrollLeft = this.scrollLeft;">
+recipe spicy_pasta() {
+    ingredient water = 100;
+    ingredient spice_level = 5;
+
+    taste_test (spice_level >= 3) {
+        ingredient warning = 1;
+        plate(warning);
+    } else {
+        ingredient warning = 0;
+        plate(warning);
+    }
+
+    simmer_until (water == 0) {
+        water = water - 10;
+        plate(water);
+    }
+
+    serve(spice_level);
+}
+                    </textarea>
+                </div>
+                
+                <!-- Tooltip Div -->
+                <div id="error-tooltip" style="display:none; position:fixed; background:#ffcccc; color:#900; padding:5px 10px; border:1px solid #d00; border-radius:4px; font-weight:bold; z-index:100; pointer-events:none; box-shadow:0 2px 4px rgba(0,0,0,0.2);"></div>
+                
+                <div class="section-header" style="margin-top: 30px;">
+                    <h2>🖥️ Execution Console (Output Box)</h2>
+                </div>
+                <div class="scroll-box highlight" id="run-output" style="min-height: 120px; font-size: 16px;">
+                    Awaiting Chef's commands... Output will appear here.
+                </div>
+            </section>
+
+            <!-- Right Panel: The 6 Compiler Phases Output -->
+            <section class="phases-section">
+                <h2>🔍 The Kitchen Pipeline (Compiler Phases)</h2>
+                
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase1')">
+                        <h3>1. Lexical Analysis (Prep Work)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase1" class="phase-content">
+                        <p><strong>Input:</strong> Source Code string.</p>
+                        <p><strong>Output:</strong> Stream of Tokens.</p>
+                        <div class="scroll-box" id="output-tokens">Tokens will appear here...</div>
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase2')">
+                        <h3>2. Syntax Analysis (Following the Recipe)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase2" class="phase-content">
+                        <p><strong>Input:</strong> Array of Tokens.</p>
+                        <p><strong>Output:</strong> Parse Tree (Abstract Syntax Tree).</p>
+                        
+                        <!-- NEW Visual Diagram block -->
+                        <div id="ast-graph" style="text-align: center; overflow-x: auto; background: white; margin-bottom: 15px; border: 1px solid #ccc; padding: 10px; min-height: 200px;">
+                            <em style="color:#888;">Rendered diagram will appear here...</em>
+                        </div>
+
+                        <details>
+                            <summary style="cursor: pointer; font-weight: bold;">View Raw JSON AST Payload</summary>
+                            <div class="scroll-box" id="output-ast" style="margin-top: 10px;">AST will appear here...</div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase3')">
+                        <h3>3. Semantic Analysis (Taste Testing)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase3" class="phase-content">
+                        <p><strong>Input:</strong> AST.</p>
+                        <p><strong>Output:</strong> Annotated AST & Symbol Table (Pantry Inventory).</p>
+                        <h4>Pantry Inventory</h4>
+                        <table id="symbol-table">
+                            <thead>
+                                <tr><th>Name</th><th>Type</th><th>Scope</th><th>Line Declared</th></tr>
+                            </thead>
+                            <tbody>
+                                <!-- Built dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase4')">
+                        <h3>4. Intermediate Code Generation (Plating Prep)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase4" class="phase-content">
+                        <p><strong>Input:</strong> Annotated AST.</p>
+                        <p><strong>Output:</strong> Three-Address Code (TAC).</p>
+                        <div class="scroll-box" id="output-tac">TAC will appear here...</div>
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase5')">
+                        <h3>5. Code Optimization (Clean As You Go)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase5" class="phase-content">
+                        <p><strong>Input:</strong> Three-Address Code.</p>
+                        <p><strong>Output:</strong> Optimized IR (Unused temps removed, folded constants).</p>
+                        <div class="scroll-box" id="output-opt">Optimized code will appear here...</div>
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase6')">
+                        <h3>6. Code Generation (Serving)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase6" class="phase-content">
+                        <p><strong>Input:</strong> Optimized TAC.</p>
+                        <p><strong>Output:</strong> Unoptimized Machine Assembly.</p>
+                        <div class="scroll-box highlight" id="output-target">Assembly code will appear here...</div>
+                    </div>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-header" onclick="togglePhase('phase7')">
+                        <h3>7. DAG Phase (Register Minimization)</h3>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div id="phase7" class="phase-content">
+                        <p><strong>Input:</strong> Unoptimized Assembly.</p>
+                        <p><strong>Output:</strong> Peephole minimized Register instructions.</p>
+                        <div class="scroll-box" id="output-dag">DAG analysis will appear here...</div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="compiler.js"></script>
+</body>
+</html>

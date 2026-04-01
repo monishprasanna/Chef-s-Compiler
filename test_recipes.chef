@@ -1,0 +1,238 @@
+// ==========================================
+// CHEF'S KITCHEN - 25 COMPREHENSIVE TEST CASES
+// ==========================================
+// Keep in mind: The compiler executes all recipes linearly from top to bottom.
+// Un-comment the specific Error Testing recipes at the bottom to test Gordon Ramsay's screams!
+
+// ------------------------------------------
+// 1. Basic Variable Output
+// ------------------------------------------
+recipe test_1_basic() {
+    ingredient salt = 5;
+    plate(salt);
+}
+
+// ------------------------------------------
+// 2. Simple Addition
+// ------------------------------------------
+recipe test_2_add() {
+    ingredient water = 10;
+    ingredient pasta = 20;
+    ingredient sum = water + pasta;
+    plate(sum);
+}
+
+// ------------------------------------------
+// 3. Simple Subtraction
+// ------------------------------------------
+recipe test_3_sub() {
+    ingredient stock = 100;
+    ingredient usage = 40;
+    ingredient remaining = stock - usage;
+    plate(remaining);
+}
+
+// ------------------------------------------
+// 4. Simple Multiplication
+// ------------------------------------------
+recipe test_4_mul() {
+    ingredient garlic_cloves = 4;
+    ingredient multiplier = 3;
+    ingredient total = garlic_cloves * multiplier;
+    plate(total);
+}
+
+// ------------------------------------------
+// 5. Simple Division
+// ------------------------------------------
+recipe test_5_div() {
+    ingredient total_soup = 500;
+    ingredient bowls = 5;
+    ingredient portion = total_soup / bowls;
+    plate(portion);
+}
+
+// ------------------------------------------
+// 6. Chain Assignment
+// ------------------------------------------
+recipe test_6_update_variable() {
+    ingredient heat = 50;
+    heat = heat + 10;
+    heat = heat * 2;
+    plate(heat);
+}
+
+// ------------------------------------------
+// 7. If Statement (True)
+// ------------------------------------------
+recipe test_7_taste_true() {
+    ingredient flavor = 10;
+    taste_test(flavor == 10) {
+        plate(100); // Success!
+    } else {
+        plate(0);
+    }
+}
+
+// ------------------------------------------
+// 8. If Statement (False > Else)
+// ------------------------------------------
+recipe test_8_taste_false() {
+    ingredient sugar = 5;
+    taste_test(sugar > 10) {
+        plate(0);
+    } else {
+        plate(99); // Hit else block!
+    }
+}
+
+// ------------------------------------------
+// 9. While Loop Simple
+// ------------------------------------------
+recipe test_9_simmer() {
+    ingredient timer = 3;
+    simmer_until(timer > 0) {
+        plate(timer);
+        timer = timer - 1;
+    }
+}
+
+// ------------------------------------------
+// 10. Nested-like Execution Sequence
+// ------------------------------------------
+recipe test_10_mixed_logic() {
+    ingredient temp = 10;
+    simmer_until(temp < 13) {
+        taste_test(temp == 11) {
+            plate(1111);
+        }
+        temp = temp + 1;
+    }
+}
+
+// ------------------------------------------
+// 11. Greater Than Or Equal To (>=)
+// ------------------------------------------
+recipe test_11_ge() {
+    ingredient weight = 50;
+    taste_test(weight >= 50) {
+        plate(5050);
+    }
+}
+
+// ------------------------------------------
+// 12. Less Than Or Equal To (<=)
+// ------------------------------------------
+recipe test_12_le() {
+    ingredient height = 10;
+    taste_test(height <= 10) {
+        plate(1010);
+    }
+}
+
+// ------------------------------------------
+// 13. Not Equals (!=)
+// ------------------------------------------
+recipe test_13_neq() {
+    ingredient spicy = 5;
+    taste_test(spicy != 0) {
+        plate(5555);
+    }
+}
+
+// ------------------------------------------
+// 14. Constant Folding (Zero Optimization check)
+// ------------------------------------------
+recipe test_14_optimize() {
+    ingredient warning = 0;
+    // Look at Phase 5 to see this optimized to "Kept constant"
+    plate(warning); 
+}
+
+// ------------------------------------------
+// 15. Division by Zero (Will output Infinity/0 logic limits)
+// ------------------------------------------
+recipe test_15_div_zero() {
+    ingredient cake = 100;
+    ingredient zero = 0;
+    // Division by zero in ISA returns JS Math.floor(100/0) which may break the VM! 
+    // Testing resilience!
+    // plate(cake / zero); 
+}
+
+// ------------------------------------------
+// 16. Multiple Variables in Expression
+// ------------------------------------------
+recipe test_16_long_expr() {
+    ingredient a = 1;
+    ingredient b = 2;
+    ingredient c = a + b;
+    plate(c);
+}
+
+// ------------------------------------------
+// 17. Variable reassignment without expressions
+// ------------------------------------------
+recipe test_17_direct_assign() {
+    ingredient a = 5;
+    ingredient b = 10;
+    a = b;
+    plate(a);
+}
+
+// ------------------------------------------
+// 18. Returning a Variable
+// ------------------------------------------
+recipe test_18_return() {
+    ingredient final_dish = 999;
+    serve(final_dish);
+}
+
+// ------------------------------------------
+// 19. Returning a Constant
+// ------------------------------------------
+recipe test_19_return_const() {
+    serve(777);
+}
+
+// ------------------------------------------
+// 20. Large Numbers
+// ------------------------------------------
+recipe test_20_large_numbers() {
+    ingredient grains_of_rice = 10000;
+    plate(grains_of_rice);
+}
+
+// ==========================================
+// ERROR TESTING - Gordon Ramsay Screams
+// (Uncomment these ONE AT A TIME to test errors)
+// ==========================================
+
+// 21. Lexer Error: Unrecognized Character
+// recipe test_21_lexer_fail() {
+//     ingredient bad = 5 @ 5; 
+// }
+
+// 22. Parser Error: Missing Semicolon
+// recipe test_22_missing_semi() {
+//     ingredient bad = 5
+//     plate(bad);
+// }
+
+// 23. Semantic Error: Undeclared Variable
+// recipe test_23_undeclared() {
+//     plate(ghost_ingredient);
+// }
+
+// 24. Semantic Error: Double Declaration
+// recipe test_24_double_decl() {
+//     ingredient water = 1;
+//     ingredient water = 2;
+// }
+
+// 25. Parser Error: Missing Parenthesis in loop
+// recipe test_25_bad_loop() {
+//     simmer_until water > 0 {
+//         water = 0;
+//     }
+// }
